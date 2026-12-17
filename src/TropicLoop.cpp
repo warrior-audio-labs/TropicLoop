@@ -1190,6 +1190,15 @@ struct TropicLoop : Module {
 
 	void dataFromJson(json_t* rootJ) override {
 		if (!rootJ) return;
+		// Reset loaded data structures first so partial/short saves cannot leave stale steps behind.
+		for (auto& b : buffer) b = CapStep();
+		for (auto& l : lanes) l = CcLane();
+		for (size_t k = 0; k < (size_t) TF_KIND_LEN; k++)
+			for (int s = 0; s < 3; s++) tfSettings[k].sec[s] = 0.f;
+		customScale = ScaleData();
+		recordedSteps = 0;
+		midiInChannel = 0;
+		midiOutChannel = 0;
 		json_t* v;
 		if ((v = json_object_get(rootJ, "recordedSteps")) && json_is_integer(v)) recordedSteps = utClampi((int) json_integer_value(v), 0, MAX_STEPS);
 		if ((v = json_object_get(rootJ, "midiInChannel")) && json_is_integer(v)) midiInChannel = utClampi((int) json_integer_value(v), 0, 16);

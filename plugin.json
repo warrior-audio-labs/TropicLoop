@@ -1,7 +1,7 @@
 {
   "slug": "TropicLoop",
   "name": "TropicLoop",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "license": "GPL-3.0-or-later",
   "brand": "Warrior Audio Labs",
   "author": "Warrior Audio Labs",
@@ -16,7 +16,7 @@
     {
       "slug": "TropicLoop",
       "name": "Tropic Loop",
-      "description": "Accessible note-event recorder, looper and transformer — captures sequencer CV/gate and MIDI performances into an 8-bar buffer and evolves them with transforms.",
+      "description": "Accessible note-event recorder, looper and transformer \u2014 captures sequencer CV/gate and MIDI performances into an 8-bar buffer and evolves them with transforms.",
       "tags": [
         "Sequencer",
         "Utility",
